@@ -51,6 +51,12 @@
         "nullable": false,
         "default": "false",
         "value": false
+      },
+      "image_price_8k": {
+        "type": "numeric",
+        "nullable": true,
+        "default": "",
+        "value": null
       }
     },
     "usage_group_rollup_state": {

@@ -6,6 +6,7 @@ import (
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
 	"github.com/Wei-Shaw/sub2api/internal/handler"
+	"github.com/Wei-Shaw/sub2api/internal/server/graceful"
 	"github.com/Wei-Shaw/sub2api/internal/service"
 	"github.com/stretchr/testify/require"
 )
@@ -18,6 +19,14 @@ func TestProvideServiceBuildInfo(t *testing.T) {
 	out := provideServiceBuildInfo(in)
 	require.Equal(t, in.Version, out.Version)
 	require.Equal(t, in.BuildType, out.BuildType)
+}
+
+func TestShouldSuperviseProcess(t *testing.T) {
+	t.Setenv(graceful.NoSupervisorEnv, "")
+	t.Setenv(graceful.WorkerEnv, "")
+	require.False(t, shouldSuperviseProcess("kano-container"))
+	require.Equal(t, graceful.ShouldSupervise(), shouldSuperviseProcess("release"))
+	require.Equal(t, graceful.ShouldSupervise(), shouldSuperviseProcess("source"))
 }
 
 func TestProvideCleanup_WithMinimalDependencies_NoPanic(t *testing.T) {
@@ -108,5 +117,6 @@ func TestProvideCleanup_WithMinimalDependencies_NoPanic(t *testing.T) {
 
 	require.NotPanics(t, func() {
 		cleanup()
+		cleanup() // idempotent across drain + final cleanup
 	})
 }
