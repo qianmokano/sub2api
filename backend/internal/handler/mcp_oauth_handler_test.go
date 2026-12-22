@@ -492,3 +492,7 @@ func TestMCPOAuthHandlerBrowserEndpointsRequireSession(t *testing.T) {
 	require.Zero(t, repo.reads)
 	require.Zero(t, repo.writes)
 }
+
+func boolPtr(v bool) *bool {
+	return &v
+}

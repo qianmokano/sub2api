@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import LoginView from '../LoginView.vue'
 import EmailOAuthButtons from '@/components/auth/EmailOAuthButtons.vue'
 import LinuxDoOAuthSection from '@/components/auth/LinuxDoOAuthSection.vue'
-import OidcOAuthSection from '@/components/auth/OidcOAuthSection.vue'
 import DingTalkOAuthSection from '@/components/auth/DingTalkOAuthSection.vue'
 import WechatOAuthSection from '@/components/auth/WechatOAuthSection.vue'
 import OAuthCallbackView from '../OAuthCallbackView.vue'
@@ -60,7 +59,7 @@ describe('MCP authorization through existing sign-in flows', () => {
       global: { stubs: {
         AuthLayout: { template: '<div><slot /><slot name="footer" /></div>' },
         DingTalkOAuthSection: true, EmailOAuthButtons: true, Icon: true, LinuxDoOAuthSection: true,
-        LoginAgreementPrompt: true, OidcOAuthSection: true, RouterLink: true, TotpLoginModal: true,
+        LoginAgreementPrompt: true, RouterLink: true, TotpLoginModal: true,
         TurnstileWidget: true, WechatOAuthSection: true
       } }
     })
@@ -78,7 +77,6 @@ describe('MCP authorization through existing sign-in flows', () => {
     ['github', EmailOAuthButtons, { githubEnabled: true }],
     ['google', EmailOAuthButtons, { googleEnabled: true }],
     ['linuxdo', LinuxDoOAuthSection, {}],
-    ['oidc', OidcOAuthSection, {}],
     ['dingtalk', DingTalkOAuthSection, {}],
     ['wechat', WechatOAuthSection, {}]
   ] as const)('preserves the entire return path when starting %s sign-in', async (provider, component, props) => {
