@@ -282,6 +282,7 @@ export default {
       SSO_CAPTCHA_REQUIRED: 'Use the Passport button below to complete verification.',
       SSO_ACCOUNT_LOCKED: 'Too many attempts; try again later.',
       USER_NOT_ACTIVE: 'Account has been disabled.',
+      EMAIL_BLOCKED: 'This email address is not allowed. Please use a different one.',
     },
     registrationFailed: 'Registration failed. Please try again.',
     emailDomainRegistrationLimit:

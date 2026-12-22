@@ -282,6 +282,7 @@ export default {
       SSO_CAPTCHA_REQUIRED: '请使用下方通行证按钮完成验证。',
       SSO_ACCOUNT_LOCKED: '尝试次数过多，请稍后重试。',
       USER_NOT_ACTIVE: '账号已被禁用',
+      EMAIL_BLOCKED: '该邮箱不允许注册，请更换其他邮箱。',
     },
     registrationFailed: '注册失败，请重试。',
     emailDomainRegistrationLimit:
