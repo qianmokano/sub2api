@@ -86,7 +86,7 @@ func main() {
 	// Resident process-level blue-green supervisor on Unix platforms (Linux, macOS, FreeBSD).
 	// Managed kano-container builds upgrade via container replacement rather than in-place
 	// binary swaps, so keep a single PID 1 process without a 300s worker-ready kill timer.
-	if BuildType != "kano-container" && graceful.ShouldSupervise() {
+	if shouldSuperviseProcess(BuildType) {
 		exePath, err := sysutil.ExecutablePath()
 		if err != nil {
 			log.Printf("Warning: could not resolve executable path for supervisor (%v); falling back to single-process mode", err)
@@ -129,6 +129,13 @@ func main() {
 
 	// Normal server mode
 	runMainServer(rt)
+}
+
+func shouldSuperviseProcess(buildType string) bool {
+	if buildType == "kano-container" {
+		return false
+	}
+	return graceful.ShouldSupervise()
 }
 
 func runSetupServer(rt *graceful.Runtime) {
